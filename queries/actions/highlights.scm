@@ -36,8 +36,8 @@
 ; Hide the UUID completely
 ((uuid_value) @conceal (#set! conceal ""))
 
-; The # on a UUID predecessor is a parser discriminator, not display text
-((uuid_ref_sigil) @conceal (#set! conceal ""))
+; Keep the # visible: it distinguishes UUID references from aliases
+((uuid_ref_sigil) @punctuation.special)
 
 
 ;; ============================================================================
