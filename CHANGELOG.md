@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [0.14.0] - 2026-11-29
+
+Implements the specification's `#` UUID reference (specifications b26ec5e, Decision 65). Breaking: a bare reference is no longer a UUID prefix. Core adoption follows.
+
+### Changed
+
+A predecessor reference starting with `#` takes a full UUID or 4+ hex characters, as in `<#a00000a0`. A bare reference is always an alias or path, so `<a00000a00/a` parses as a path where its leading hex used to read as a short UUID. Typed `c:` and `a:` references are unchanged. Highlights keep the `#` sigil visible with the reference.
+
 ## [0.13.0] - 2026-11-26
 
 Implements the specification's Merge Conflict Markers (specifications v0.9.0). Core adoption follows.
