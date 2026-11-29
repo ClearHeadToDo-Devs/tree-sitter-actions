@@ -125,7 +125,9 @@
       item: (tag))
     metadata: (predecessor
       value: (predecessor_reference
-        (short_uuid_value)))
+        (uuid_reference
+          sigil: (uuid_ref_sigil)
+          value: (short_uuid_value))))
     metadata: (id
       icon: (id_hash)
       value: (uuid_value)))

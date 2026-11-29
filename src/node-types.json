@@ -787,6 +787,11 @@
     }
   },
   {
+    "type": "id_hash",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "link",
     "named": true,
     "fields": {
@@ -895,15 +900,11 @@
           "named": true
         },
         {
-          "type": "short_uuid_value",
-          "named": true
-        },
-        {
           "type": "typed_reference",
           "named": true
         },
         {
-          "type": "uuid_value",
+          "type": "uuid_reference",
           "named": true
         }
       ]
@@ -1177,12 +1178,51 @@
     "fields": {}
   },
   {
+    "type": "uuid_ref_sigil",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "uuid_reference",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "uuid_ref_sigil",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "short_uuid_value",
+            "named": true
+          },
+          {
+            "type": "uuid_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "uuid_value",
     "named": true,
     "fields": {}
   },
   {
     "type": "!",
+    "named": false
+  },
+  {
+    "type": "#",
     "named": false
   },
   {
@@ -1280,10 +1320,6 @@
   },
   {
     "type": "description_text_chunk",
-    "named": true
-  },
-  {
-    "type": "id_hash",
     "named": true
   },
   {

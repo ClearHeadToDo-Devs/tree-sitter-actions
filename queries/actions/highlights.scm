@@ -36,6 +36,9 @@
 ; Hide the UUID completely
 ((uuid_value) @conceal (#set! conceal ""))
 
+; The # on a UUID predecessor is a parser discriminator, not display text
+((uuid_ref_sigil) @conceal (#set! conceal ""))
+
 
 ;; ============================================================================
 ;; Created Date - Replace ^ with icon and hide datetime

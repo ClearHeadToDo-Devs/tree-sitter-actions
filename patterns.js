@@ -101,9 +101,9 @@ module.exports = {
   uuid_hyphenated: /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/,
   // Compact 32-char UUID (no dashes)
   uuid_compact: /[0-9a-fA-F]{32}/,
-  // Short UUID is 8 or more contiguous hex chars (no dashes), like git short hashes
-  // Written as {8}[hex]* instead of {8,} — tree-sitter's DFA handles the split form greedily
-  short_uuid: /[0-9a-fA-F]{8}[0-9a-fA-F]*/,
+  // Short UUID is 4 or more contiguous hex chars (no dashes), after the predecessor # sigil
+  // Written as {4}[hex]* instead of {4,} — tree-sitter's DFA handles the split form greedily
+  short_uuid: /[0-9a-fA-F]{4}[0-9a-fA-F]*/,
   // Malformed id: a permissive run of alphanumerics/hyphens accepted after `#`
   // so a bad or half-typed id (#123, #abc-def, #01950000-0000-7000-8000) forms an
   // `id` node instead of erroring the whole line. The grammar stays relaxed

@@ -240,13 +240,19 @@ module.exports = grammar({
       field('value', $.predecessor_reference)
     ),
 
-    // Predecessor reference can be a UUID, short UUID, or an action name
+    // UUID predecessors are explicitly marked with #; bare references are aliases or paths.
     predecessor_reference: $ => choice(
-      $.uuid_value,
-      $.short_uuid_value,
+      $.uuid_reference,
       $.typed_reference,
       $.predecessor_name
     ),
+
+    uuid_reference: $ => seq(
+      field('sigil', $.uuid_ref_sigil),
+      field('value', choice($.uuid_value, $.short_uuid_value))
+    ),
+
+    uuid_ref_sigil: $ => '#',
 
     // Typed reference - c: (charter) or a: (action) then an alias or path.
     // A letter must follow the colon and a datetime starts with a digit, so
@@ -265,7 +271,7 @@ module.exports = grammar({
       token(prec(2, PATTERNS.uuid_compact)),
     ),
 
-    // Short UUID value - 8 or more contiguous hex chars (no dashes), like git short hashes
+    // Short UUID value - 4 or more contiguous hex chars (no dashes), after the # sigil.
     // prec(1): wins over predecessor_name (safe_text) when the input is pure hex
     short_uuid_value: $ => token(prec(1, PATTERNS.short_uuid)),
 
