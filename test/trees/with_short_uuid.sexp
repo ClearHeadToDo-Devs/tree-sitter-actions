@@ -6,6 +6,8 @@
       close: (state_close))
     name: (name
       (name_text_chunk))
+    metadata: (alias
+      value: (alias_name))
     metadata: (description
       icon: (description_marker)
       text: (description_content
@@ -53,6 +55,8 @@
       close: (state_close))
     name: (name
       (name_text_chunk))
+    metadata: (alias
+      value: (alias_name))
     metadata: (description
       icon: (description_marker)
       text: (description_content
