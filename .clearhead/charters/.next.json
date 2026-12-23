@@ -1,5 +1,5 @@
 {
-  "$schema": "https://clearhead.dev/schemas/v0.8.0/charter_metadata.schema.json",
+  "$schema": "https://clearhead.dev/schemas/v0.15.0/charter_metadata.schema.json",
   "charter": {
     "id": "019fd521-e09c-7313-b6bd-33cbd43fe4d5"
   },
@@ -37,6 +37,20 @@
       {
         "at": "2026-09-22T23:13:00-07:00",
         "text": "AM/PM overlay is editor-feasible without changing the ISO action grammar; research action 019e604c closed."
+      }
+    ],
+    "01a21521-8191-7722-a762-87b142fca040": [
+      {
+        "at": "2026-12-23T23:09:26Z",
+        "by": "agent:facilitator",
+        "text": "Description until 2026-12-23, kept word for word: tree-sitter test fails 'Incomplete description link preserves the next action' (32 of 33 pass) on the current grammar, before any change; found 2026-11-25 while prototyping conflict markers. Decide whether the grammar or the expected tree is wrong, then make it pass."
+      }
+    ],
+    "01a224f3-4b7d-7050-aa61-bd0594479620": [
+      {
+        "at": "2026-12-23T23:09:26Z",
+        "by": "agent:facilitator",
+        "text": "Description until 2026-12-23, kept word for word: tsa1 landing failed with no .sandbox/gate, and sandbox has no C compiler, tree-sitter CLI or ../specifications checkout, so the grammar tests never run there. Steward verified tsa1 on the host and landed by hand 2026-11-29."
       }
     ]
   }
